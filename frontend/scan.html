@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Scan — DevSecOps Audit Platform</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/index.html">DevSecOps Code Auditor</a>
+    <div class="nav-links">
+      <a href="/index.html">Dashboard</a>
+      <a href="/scan.html" class="active">New Scan</a>
+      <a href="/history.html">Scan History</a>
+      <a href="/docs" target="_blank">API Docs</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Start New Code Audit</h1>
+    </div>
+
+    <div class="card" style="max-width: 680px;">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-zip">Upload ZIP</button>
+        <button type="button" class="tab-btn" id="tab-git">Git Repo URL</button>
+      </div>
+
+      <form id="zip-form">
+        <div class="form-group">
+          <label for="zip-project-name">Project Name (optional)</label>
+          <input class="form-control" type="text" id="zip-project-name" placeholder="e.g. sample_vulnerable_app" />
+        </div>
+        <div class="form-group">
+          <label for="zip-file">Project Archive (.zip, max 20 MB)</label>
+          <input class="form-control" type="file" id="zip-file" accept=".zip" required />
+        </div>
+        <button class="btn btn-primary" type="submit" id="zip-submit">Run Security Scan</button>
+      </form>
+
+      <form id="git-form" class="hidden">
+        <div class="form-group">
+          <label for="git-project-name">Project Name (optional)</label>
+          <input class="form-control" type="text" id="git-project-name" placeholder="e.g. demo-flask-app" />
+        </div>
+        <div class="form-group">
+          <label for="git-url">Public HTTPS Repository URL</label>
+          <input class="form-control" type="url" id="git-url" placeholder="https://github.com/username/repository" required />
+        </div>
+        <button class="btn btn-primary" type="submit" id="git-submit">Clone &amp; Scan Repository</button>
+      </form>
+
+      <div id="scan-spinner" class="spinner-box hidden">
+        <div class="spinner"></div>
+        <span>Scanning code, checking dependencies, and generating explanations...</span>
+      </div>
+
+      <div id="scan-error" class="alert-error hidden"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Sanjivani K. B. P. Polytechnic, Kopargaon — Computer Engineering Final Year Project
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/scan.js"></script>
+</body>
+</html>

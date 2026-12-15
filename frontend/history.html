@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan History — DevSecOps Audit Platform</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/index.html">DevSecOps Code Auditor</a>
+    <div class="nav-links">
+      <a href="/index.html">Dashboard</a>
+      <a href="/scan.html">New Scan</a>
+      <a href="/history.html" class="active">Scan History</a>
+      <a href="/docs" target="_blank">API Docs</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Scan History</h1>
+      <a class="btn btn-primary" href="/scan.html">+ New Scan</a>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <input type="text" id="search-project" placeholder="Search by project name..." style="min-width: 260px;" />
+        <button class="btn btn-secondary" type="button" id="btn-search">Search</button>
+        <button class="btn btn-secondary" type="button" id="btn-reset">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Project</th>
+              <th>Source</th>
+              <th>Score</th>
+              <th>Total Findings</th>
+              <th>Crit / High</th>
+              <th>Gate Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="9">Loading scan history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Sanjivani K. B. P. Polytechnic, Kopargaon — Computer Engineering Final Year Project
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan Result — DevSecOps Audit Platform</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/index.html">DevSecOps Code Auditor</a>
+    <div class="nav-links">
+      <a href="/index.html">Dashboard</a>
+      <a href="/scan.html">New Scan</a>
+      <a href="/history.html">Scan History</a>
+      <a href="/docs" target="_blank">API Docs</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 id="res-project-name">Loading Scan...</h1>
+        <p id="res-meta" style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;"></p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a class="btn btn-secondary" id="btn-download-json" href="#">Download JSON</a>
+        <a class="btn btn-primary" id="btn-download-html" href="#">Download HTML Report</a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card">
+        <div class="stat-label">Security Gate</div>
+        <div class="stat-value" id="res-gate">-</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Security Score</div>
+        <div class="stat-value" id="res-score">-</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Total Findings</div>
+        <div class="stat-value" id="res-total">0</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Crit / High / Med / Low / Info</div>
+        <div class="stat-value" id="res-counts" style="font-size: 18px;">-</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <h3>Executive Summary &amp; Gate Decision</h3>
+      <p id="res-summary" style="margin: 0 0 8px 0;"></p>
+      <p style="margin: 0; font-size: 13px; color: #475569;"><strong>Gate Reason:</strong> <span id="res-reason"></span></p>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <strong>Findings</strong>
+        <select id="filter-severity">
+          <option value="">All Severities</option>
+          <option value="CRITICAL">CRITICAL</option>
+          <option value="HIGH">HIGH</option>
+          <option value="MEDIUM">MEDIUM</option>
+          <option value="LOW">LOW</option>
+          <option value="INFO">INFO</option>
+        </select>
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option value="Hard-coded secret">Hard-coded secret</option>
+          <option value="Injection risk">Injection risk</option>
+          <option value="Weak validation">Weak validation</option>
+          <option value="Vulnerable dependency">Vulnerable dependency</option>
+          <option value="Code quality">Code quality</option>
+        </select>
+        <span style="font-size: 13px; color: #64748b;">Click any row to view AI/Rule explanation and fix.</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Location</th>
+              <th>Rule &amp; Category</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="findings-body">
+            <tr><td colspan="4">Loading findings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Sanjivani K. B. P. Polytechnic, Kopargaon — Computer Engineering Final Year Project
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/result.js"></script>
+</body>
+</html>
